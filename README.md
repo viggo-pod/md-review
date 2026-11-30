@@ -16,12 +16,12 @@ Scenario-aware Markdown review with weighted scoring.
 
 **It finds bugs and logic errors that would break downstream implementation first, then checks scenario-specific completeness** — style and formatting are secondary.
 
-Reviews ONE Markdown document per invocation across 21 document scenarios (PRD, API spec, GDD, TDD, ADR, lifecycle authoring docs, …) or in generic mode.
+Reviews ONE Markdown document per invocation across 24 document scenarios (PRD, API spec, GDD, TDD, ADR, lifecycle authoring docs, task registries, verification checklists, handoff contracts, …) or in generic mode.
 
 ## Highlights
 
 - **Bug-first positioning** — Logic (30%) is the top dimension: formula/number contradictions, missing edge cases, broken flows. P0 (blocking) issues are reported regardless of focused dimensions.
-- **21 scenarios** — each with its own required-content checklist (acceptance criteria, 5W1H, endpoint contracts, error codes, lifecycle authoring contracts, …).
+- **24 scenarios** — each with its own required-content checklist (acceptance criteria, 5W1H, endpoint contracts, error codes, lifecycle authoring contracts, task registries, handoff envelopes, …).
 - **Scenario-aware weighted dimensions** — scenario reviews use Logic 30%, Scenario completeness 25%, Sections 15%, References 10%, Redundancy 10%, Format 10%; generic reviews omit scenario completeness and normalize the remaining five dimensions to 100%. Each dimension score is the ratio of satisfied items in its checklist or rule index (counted per applicable item) × 100.
 - **CI-ready** — `--solo` mode with exit-code gate (`--pass-threshold`, default 75) and a machine-readable `MD-REVIEW-SUMMARY` block as the last line of every report.
 - **Self-validating** — ships 12 count-based evals, test fixtures and templates, a trigger-query set, and a one-command regression harness (`bash evals/run_self_test.sh`).
@@ -53,6 +53,9 @@ The scenario is optional; without one, the review runs in generic mode (scenario
 | `decq` | Durable Decision Queue | durable decision input, human handoff, open/closed state, ADR link, machine-readable resume and routing |
 | `issue` | GitHub Issue Draft | ticket skeleton, four sub-forms, state/label traceability, closure criteria, Fixes #N |
 | `gpr` | GitHub PR Description | summary, change list, test plan, breaking changes, linked issues |
+| `todo` | Task Registry / TODO Document | managed authority, task/finding/evidence tables, evidence-bound terminal states, scope & revision binding, blockers & resume |
+| `checklist` | Verification Checklist Document | one cumulative entry per criterion, executable checks, status/evidence/revision binding, failure escalation, decision linkage |
+| `handoff` | Handoff Record & Contract | handoff envelope, state machine & transitions, digest-chained receipts, agent packets, drift expiry |
 
 ## Requirements
 
@@ -82,7 +85,7 @@ The skill is defined by `SKILL.md`; it reads `references/` (rules + per-scenario
 | Option | Effect |
 |---|---|
 | `<path>` | Markdown file to review (single document; validated by the path gate first) |
-| `<scenario>` | One of the 21 scenarios above; omit for generic mode |
+| `<scenario>` | One of the 24 scenarios above; omit for generic mode |
 | `--dimensions` | Restrict to specific dimensions, e.g. `--dimensions 1,2` (logic + completeness). P0 detection is independent of this flag |
 | `--format full` | Complete report (default) |
 | `--format summary` | Score table plus the `MD-REVIEW-SUMMARY` handoff; no issue details |
