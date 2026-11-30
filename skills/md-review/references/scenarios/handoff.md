@@ -1,6 +1,6 @@
 # HANDOFF Scenario Checklist — Handoff Record & Contract
 
-Enabled when the scenario parameter is `handoff`. Checks whether a handoff document — a contract defining the handoff envelope and state machine, or a Markdown record embedding handoff JSON envelopes, execution/review/verification packets, and verification receipts — contains the following content and assesses its completeness. Scope note: the path gate accepts a single `*.md` file, so this scenario reviews handoff contracts and handoff records written as Markdown (including JSON embedded in fenced blocks); sidecar record files (e.g. `handoffs/*.json`) are verified by reference for existence and declared fields, never reviewed as subjects.
+Enabled when the scenario parameter is `handoff`. Checks whether a handoff document — a contract defining the handoff envelope and state machine, or a Markdown record embedding handoff JSON envelopes, execution/review/verification packets, and verification receipts — contains the following content and assesses its completeness. Scope note: the path gate accepts a single `*.md` file, so this scenario reviews handoff contracts and handoff records written as Markdown (including JSON embedded in fenced blocks); sidecar record files (e.g. `handoffs/*.json`) are verified by reference for existence only, never reviewed as subjects.
 
 ## Core Questions (editors must address)
 1. Can the receiving session start work without redesigning context (identity, roots, authoritative inputs, revisions, scope, dependencies, checks, and acceptance criteria all in the envelope)?
@@ -23,7 +23,7 @@ Complete envelope + machine-judgeable state machine + digest-chained attestation
 - [ ] **Input Revision**: Are authoritative inputs mapped to `sha256:<digest>` revisions inside the envelope?
 - [ ] **Implementation Scope**: Is the exact write scope declared as `path:` entries, with writes outside the scope a violation?
 - [ ] **Dependencies & Blockers**: Are dependencies and blockers declared, with empty arrays as `[]`?
-- [ ] **Required Checks**: Are check commands exact, with medium/heavy verification withheld from execution packets and reserved for verification?
+- [ ] **Required Checks**: Are check commands exact — with medium/heavy verification withheld from execution packets and reserved for verification where the governing protocol imposes that separation, and check ownership otherwise following the declared protocol?
 - [ ] **Acceptance Criteria**: Is each criterion binary and decidable (no qualitative descriptors)?
 - [ ] **Base Commit**: Is the base commit recorded so the changed file set can be computed exactly?
 

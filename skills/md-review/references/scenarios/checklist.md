@@ -37,7 +37,7 @@ Executable criteria + evidence/revision binding + cumulative coverage + failure 
 ### Cumulative Coverage
 - [ ] **One Entry per Criterion**: Does every acceptance criterion have exactly one cumulative entry (no duplicates, no orphans)?
 - [ ] **Findings Add Criteria**: Is the rule stated that every review finding becomes a checklist entry?
-- [ ] **Verification Tier Ownership**: Are all formal verification suites owned here (medium/heavy automated suites, built-`dist` canary deployment, device acceptance) and absent from execution task tables?
+- [ ] **Verification Tier Ownership**: Where the governing protocol separates execution from verification, does this checklist own the formal verification suites (medium/heavy automated suites, built-`dist` canary deployment, device acceptance), with them absent from execution task tables? Where no such separation is declared, is the checklist's owned verification scope stated explicitly?
 - [ ] **Completion Predicate**: Is completion defined mechanically — every entry `pass`/`not_applicable`/`waived` with justified dispositions, final review clean, and final revision matching the current implementation scope?
 
 ## Completeness Issue Markers

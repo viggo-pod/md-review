@@ -36,7 +36,7 @@ Single state authority + evidence-bound terminal states + scope & revision bindi
 - [ ] **Status Enum**: Do all statuses come from the declared enum (`pending`/`in_progress`/`blocked`/`resolved`/`ignored` or declared lifecycle variant)?
 - [ ] **Evidence on Resolution**: Does every `resolved` task cite concrete evidence?
 - [ ] **Ignored Disposition**: Does every `ignored` task record `source=<source>; reason=<reason>; evidence=<evidence>`?
-- [ ] **Check Tiering**: Do open tasks carry only execution-only light checks (syntax, type, lint, static analysis, source inspection), with medium/heavy suites (`npm test`, Playwright, E2E, integration, full regression, device acceptance) reserved for verification/checklist documents?
+- [ ] **Check Tiering**: Where the document's declared protocol imposes a light/verification split, do open tasks carry only execution-only light checks (syntax, type, lint, static analysis, source inspection), with medium/heavy suites (`npm test`, Playwright, E2E, integration, full regression, device acceptance) reserved for verification/checklist documents? Where no such split is declared, are medium/heavy check results and their evidence owned and recorded at the task level per the declared protocol?
 - [ ] **Check Kinds & Unavailable Semantics**: Are check kinds declared with their own result rules — including which kinds may report `not_available`, and which failed/blocked/unavailable outcomes require a next-step repair plan (e.g. semantic/typecheck/mock kinds with `not_available` restricted to typecheck)?
 - [ ] **Baseline Preservation**: Are `resolved`/`ignored` items kept as the historical baseline of the round-1 input?
 
@@ -55,7 +55,7 @@ Single state authority + evidence-bound terminal states + scope & revision bindi
 - Terminal statuses without evidence (`resolved` with `none` in Evidence)
 - `ignored`/`deferred`/`waived` without a `source=...; reason=...; evidence=...` disposition
 - Markdown task checkboxes duplicating the canonical table (two competing state authorities)
-- Medium/heavy suites listed as task-level light checks (verification leaking into execution)
+- Medium/heavy suites listed as task-level light checks where the declared protocol imposes the light/verification split (verification leaking into execution)
 - Dependencies referencing unknown units, or execution starting over incomplete dependencies
 - Scope paths that are project-root, absolute, traverse parents, or duplicate across concurrently active records
 - Blocked rows with no resume condition (the unit can never unblock)
