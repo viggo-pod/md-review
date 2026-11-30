@@ -1,7 +1,7 @@
 ---
 name: md-review
-description: 'Review Markdown documents for logic, completeness, references, redundancy, and formatting across generic and scenario-specific documents (PRD, ADR, ADD, API, BRD, MRD, FSD, GDD, GDO, TDD, LDD, Concept, Intent, Capability, Feature, Research, TLD, TCD, DECQ, Issue, GPR).'
-argument-hint: '[path] [scenario: prd|adr|add|api|brd|mrd|fsd|gdd|gdo|tdd|ldd|concept|intent|capability|feature|research|tld|tcd|decq|issue|gpr] [--dimensions 1,2,3,4,5,6] [--format full|summary|fix] [--solo] [--pass-threshold N] [--output file] [json]'
+description: 'Review Markdown documents for logic, completeness, references, redundancy, and formatting across generic and scenario-specific documents (PRD, ADR, ADD, API, BRD, MRD, FSD, GDD, GDO, TDD, LDD, Concept, Intent, Capability, Feature, Research, TLD, TCD, DECQ, Issue, GPR, TODO, Checklist, Handoff).'
+argument-hint: '[path] [scenario: prd|adr|add|api|brd|mrd|fsd|gdd|gdo|tdd|ldd|concept|intent|capability|feature|research|tld|tcd|decq|issue|gpr|todo|checklist|handoff] [--dimensions 1,2,3,4,5,6] [--format full|summary|fix] [--solo] [--pass-threshold N] [--output file] [json]'
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, SearchExtraTools
 model: sonnet
@@ -45,6 +45,9 @@ The scenario is optional. Without one, the review runs in generic mode (the scen
 | `decq` | Durable Decision Queue | decision input, local human handoff, open/closed state, ADR link, machine-readable resume and routing |
 | `issue` | GitHub Issue Draft | ticket skeleton, four sub-forms, state/label traceability, closure criteria, Fixes #N |
 | `gpr` | GitHub PR Description | summary, change list, test plan, breaking changes, linked issues |
+| `todo` | Task Registry / TODO Document | managed authority, task/finding/evidence tables, evidence-bound terminal states, scope & revision binding, blockers & resume |
+| `checklist` | Verification Checklist Document | one cumulative entry per criterion, executable checks, status/evidence/revision binding, failure escalation, decision linkage |
+| `handoff` | Handoff Record & Contract | handoff envelope, state machine & transitions, digest-chained receipts, agent packets, drift expiry |
 
 ## Review Dimensions & Weights
 
@@ -62,7 +65,7 @@ The scenario is optional. Without one, the review runs in generic mode (the scen
 ## Usage
 
 ```
-/md-review <path> <scenario: prd|adr|add|api|brd|mrd|fsd|gdd|gdo|tdd|ldd|concept|intent|capability|feature|research|tld|tcd|decq|issue|gpr (optional)> [--dimensions 1,2,3,4,5,6] [--format full|summary|fix] [--solo] [--pass-threshold N] [--output file] [json]
+/md-review <path> <scenario: prd|adr|add|api|brd|mrd|fsd|gdd|gdo|tdd|ldd|concept|intent|capability|feature|research|tld|tcd|decq|issue|gpr|todo|checklist|handoff (optional)> [--dimensions 1,2,3,4,5,6] [--format full|summary|fix] [--solo] [--pass-threshold N] [--output file] [json]
 ```
 
 - **path** — the Markdown file to review
@@ -176,8 +179,11 @@ Scenario checklist boundary: scenario checklists validate only the document type
 - **DECQ**: durable decision input and human handoff / local persisted register or ADR link / open/closed state with machine-judgeable closure / no background blocking or polling / deterministic resume, routing, output, dependency and final disposition (archive or ADR promotion)
 - **ISSUE**: ticket skeleton (number, state + close reason, declared sub-form, labels/assignee/milestone) / body per declared sub-form (work ticket, clarification, decision entry, defect report) / linked artifacts (Fixes #N) / decidable closure criteria
 - **GPR**: summary / enumerated change list / test plan / breaking changes & migration / linked issues with closing keywords / draft open questions
+- **TODO**: managed marker & sole state source / registry record fields (state, inputs, scope, revisions, dependencies, blockers) / task table status & evidence / findings & evidence binding / blocking & decision escalation
+- **CHECKLIST**: entry skeleton (ID, source, criterion, check, target) / status, evidence & revision binding / cumulative failure history & escalation / decision-board linkage / completion predicate
+- **HANDOFF**: envelope identity / scope & input revisions / state machine & allowed transitions / issuance digests, returns & verification receipts / packets & report contracts
 
-Checklists: load the matching file under references/scenarios/ (prd.md / adr.md / add.md / api.md / brd.md / mrd.md / fsd.md / gdd.md / gdo.md / tdd.md / ldd.md / concept.md / intent.md / capability.md / feature.md / research.md / tld.md / tcd.md / decq.md / issue.md / gpr.md)
+Checklists: load the matching file under references/scenarios/ (prd.md / adr.md / add.md / api.md / brd.md / mrd.md / fsd.md / gdd.md / gdo.md / tdd.md / ldd.md / concept.md / intent.md / capability.md / feature.md / research.md / tld.md / tcd.md / decq.md / issue.md / gpr.md / todo.md / checklist.md / handoff.md)
 
 #### 3. Sections (15%, generic)
 
@@ -267,7 +273,7 @@ Only after approval, edit with Edit/Write. Mechanical fixes safe to auto-apply w
 - **Path validation (run `scripts/validate_path.py <path>` first)**: rejects directories, a missing file, a non-`*.md` extension, and binary/undecodable content — all with a clear stderr message and exit `2`
 - Missing file / binary file / non-UTF-8 encoding: the helper scripts (`probe.py` / `analyze_structure.py` / `extract_refs.py`) also handle these themselves: missing or binary (NUL-containing) input → clear stderr message and exit `2`; non-UTF-8 text that decodes as latin-1 is processed normally
 - `extract_refs.py` failure: fall back to manual link checking
-- Invalid scenario value (not in the 21 scenarios): list the valid values and exit with code 2
+- Invalid scenario value (not in the 24 scenarios): list the valid values and exit with code 2
 
 Solo-mode exit codes (CI gate): `0` = no P0 and score ≥ `--pass-threshold`; `1` = P0 issues exist or score below threshold; `2` = error (missing file, invalid arguments, undecodable input).
 
@@ -302,6 +308,9 @@ Solo-mode exit codes (CI gate): `0` = no P0 and score ≥ `--pass-threshold`; `1
 - `references/scenarios/decq.md` — Durable Decision Queue
 - `references/scenarios/issue.md` — GitHub Issue Draft
 - `references/scenarios/gpr.md` — GitHub PR Description
+- `references/scenarios/todo.md` — Task Registry / TODO Document
+- `references/scenarios/checklist.md` — Verification Checklist Document
+- `references/scenarios/handoff.md` — Handoff Record & Contract
 
 ## Helper Scripts
 

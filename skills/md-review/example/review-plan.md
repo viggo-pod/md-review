@@ -7,7 +7,7 @@ Fill in this template during Phase 0 and present it for approval (interactive mo
 ### 1. Document Overview
 
 - **Document**: <path> | **Lines**: X | **Est. tokens**: ~Y
-- **Scenario**: [PRD / ADR / ADD / API / BRD / MRD / FSD / GDD / GDO / TDD / LDD / Concept / Intent / Capability / Feature / Research / TLD / TCD / DECQ / ISSUE / GPR / Generic]
+- **Scenario**: [PRD / ADR / ADD / API / BRD / MRD / FSD / GDD / GDO / TDD / LDD / Concept / Intent / Capability / Feature / Research / TLD / TCD / DECQ / ISSUE / GPR / TODO / CHECKLIST / HANDOFF / Generic]
 - **Type guess**: [based on content features]
 
 ### 2. Dimensions & Priority
